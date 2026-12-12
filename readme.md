@@ -15,32 +15,30 @@
 
 ## Summarised Scenario
 
+Cyberdyne Systems (recently acquired by WoT Incorporated) is expanding from its existing Sydney (SYD) headquarters to establish a new branch office in Canberra (CBR). The objective is to redesign and secure the Sydney infrastructure while deploying a connected Canberra site with full access to corporate IT services.
+
 ### Guidelines
 
 <img width="359" height="356" alt="project1_diagram" src="https://github.com/user-attachments/assets/22594fb8-cfe0-4f1b-89da-757bb54549b1" />
 
+* **Prototyping & Delivery:** Validate the topology in GNS3 before configuring physical lab equipment; Cisco Packet Tracer is strictly prohibited.
+* **ISP Boundary:** Connect to an instructor-provisioned ISP router using static routes and fixed public IPv4 links (`51.41.77.4/30` for SYD, `209.85.143.68/30` for CBR, and `17.155.127.65/32` loopback); ISP configuration changes require prior approval.
+* **Capacity & Scalability:** Design a contiguous RFC 1918 IPv4 addressing scheme accounting for a 25% workforce expansion over five years (scaling from ~650 users, 35–50 servers, and 45 printers in SYD; ~45 users and 5–10 servers in CBR).
+* **Operations & Backup:** Maintain regular off-device backups of all router/switch configs and perform a full Windows Server OS backup with verified file recovery.
+
 #### Hardware
-Each group will have access to the following hardware to create your prototype topology:
-* **3x** Cisco Routers
-* **3x** Cisco Switches
-* **5x** Workstations
-* Cables as required
-
-An additional pre-configured Cisco Router will be provided to simulate your internet services. The configuration of this router can only be changed after seeking permission from the ISP (your teacher) and must be accompanied by an explanation of the change *(keep in mind, most ISPs will not make changes to their network for a single customer)*.
-
----
+* **2× Cisco Routers:** `SYD-GW` and `CBR-GW` (plus 1× preconfigured ISP router).
+* **3× Cisco Switches:** `SYD-SW1`, `SYD-SW2`, and `CBR-SW1`.
+* **1× Windows Server:** Promoted to Active Directory Domain Controller (DC) with Network Policy Server (NPS/RADIUS) in Sydney (`DC/NPS`).
+* **4× Desktop PCs:** Client workstations across Sydney (`WS-SYD`) and Canberra (`WS-CBR`).
+* **Cabling:** Multi-Mode Fiber (MMF) for ISP uplinks and Ethernet for LAN/inter-switch connections.
 
 ### Requirements
-* Cable the network according to Cisco design best practice.
-* Establish full Layer 3 reachability between all sites.
-* Use static routing.
-* Configure VLANs and inter-VLAN routing.
-* Configure Layer 2 and Layer 3 security.
-* Harden all devices.
-* Configure site-to-site VPN (using GRE over IPsec).
-* Implement 802.1X.
-* Configure DHCP and NTP.
-* Justify and test all decisions.
+* **Routing & WAN:** Configure static routes to the ISP, a fast-converging dynamic routing protocol over a strongly encrypted Site-to-Site IPsec VPN between SYD and CBR, and NAT/PAT for outbound Internet access.
+* **Segmentation & Services:** Implement 5 functional VLANs per site (Infrastructure/Servers, Staff, IT Admin, Executive, Guest) plus a Restricted VLAN and Native VLAN, supported by inter-VLAN routing, centralized DHCP on `CBR-GW`, DNS, and network-wide NTP synchronization.
+* **Layer 2 Security & Resilience:** Configure inter-switch link aggregation in Sydney, IEEE 802.1X port-based authentication backed by Windows Server NPS/RADIUS in SYD (defaulting unauthenticated hosts to the Restricted VLAN), and switch port-security on CBR access ports.
+* **Layer 3 Security & Hardening:** Enforce role-based ACLs governing inter-VLAN and Internet access, restrict device management to SSHv2 from authorized management hosts with encrypted local credentials, and propose a continuous security monitoring solution.
+* **Validation & Benchmarking:** Execute at least 10 documented ACL/connectivity test cases and benchmark bidirectional 1 GB file transfer throughput (in Kbps) between the SYD DC and CBR clients
 
 ---
 
