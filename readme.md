@@ -4,6 +4,15 @@
 
 ---
 
+## Capstone Project 1: Dual-Site Enterprise Network Infrastructure & Security Deployment
+**Institution:** Canberra Institute of Technology (CIT)
+
+- **Network & Routing Engineering:** Designed and deployed a dual-site enterprise network connecting Sydney HQ and a new Canberra branch across 3 Cisco routers and 3 Cisco switches using multi-mode fiber and Ethernet cabling, implementing contiguous RFC1918 VLSM subnetting (accounting for 25% 5-year growth), static ISP edge routing, dynamic routing over site-to-site IPsec VPN tunnels, EtherChannel link aggregation, and 5-tier 802.1Q VLAN segmentation.
+- **Layer 2/3 Security & Identity Access:** Hardened network infrastructure using SSHv2 management with VTY access-class restrictions, switchport port-security, and granular role-based ACLs isolating Restricted, Guest, Staff, and IT Admin VLANs; integrated a Windows Server Domain Controller with NPS RADIUS to enforce IEEE 802.1X port-based authentication and dynamic VLAN assignment.
+- **Core Services & Testing Automation:** Provisioned centralized DHCP relay pools, network-wide NTP synchronization, NAT/PAT internet translation, and Windows Server Backup recovery; built a simulated corporate intranet web portal and a custom Python/Bash web-based testing console to automate ping, SSH, and cross-site throughput validation.
+
+---
+
 ## Summarised Scenario
 
 ### Guidelines
